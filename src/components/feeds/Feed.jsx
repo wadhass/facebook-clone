@@ -9,7 +9,7 @@ import { usePreferences } from '../../preferences/usePreferences'
 
 // Font Awesome Icon..........
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faComment, faHeart, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faComment, faHeart, faShare, faTrash } from '@fortawesome/free-solid-svg-icons'
 
 export default function Feed ({fed}) {
     const { user } = useAuth()
@@ -59,6 +59,31 @@ export default function Feed ({fed}) {
       }
     }
 
+    async function sharePost() {
+      setError('')
+      try {
+        const { sharesCount } = await apiRequest(`/posts/${post.id}/share`, { method: 'POST' })
+        setPost((current) => ({
+          ...current,
+          shares: [...new Set([...(current.shares ?? []), user.id])],
+        }))
+        const url = `${window.location.origin}/?post=${encodeURIComponent(post.id)}`
+        if (navigator.share) {
+          await navigator.share({
+            title: `${post.author.name}'s post`,
+            text: post.text || undefined,
+            url,
+          })
+        } else {
+          await navigator.clipboard.writeText(url)
+          setError('')
+        }
+        setPost((current) => ({ ...current, sharesCount }))
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') setError(requestError.message)
+      }
+    }
+
   return (
     <div className='feed'>
         <div className='top-content'>
@@ -102,6 +127,9 @@ export default function Feed ({fed}) {
             </div>
             <button type='button' className="action-item" onClick={() => setOpenComment(!openComment)}>
                 <span><FontAwesomeIcon icon={faComment} /> {post.comments.length} {t(post.comments.length === 1 ? 'Comment' : 'Comments')}</span>
+            </button>
+            <button type='button' className="action-item" onClick={sharePost}>
+                <span><FontAwesomeIcon icon={faShare} /> {post.shares?.length ?? post.sharesCount ?? 0} {t((post.shares?.length ?? post.sharesCount ?? 0) === 1 ? 'Share' : 'Shares')}</span>
             </button>
         </div>
         {liked && <span className='sr-only'>{t('You liked this post')}</span>}

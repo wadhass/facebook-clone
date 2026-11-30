@@ -193,8 +193,12 @@ export default function Reels() {
   }
 
   async function shareReel(reel) {
-    const url = `${window.location.origin}/reels`
+    const url = `${window.location.origin}/reels?post=${encodeURIComponent(reel.id)}`
     try {
+      const { sharesCount } = await apiRequest(`/posts/${reel.id}/share`, { method: 'POST' })
+      setReels((current) => current.map((item) => (
+        item.id === reel.id ? { ...item, shares: [...new Set([...(item.shares ?? []), user.id])], sharesCount } : item
+      )))
       if (navigator.share) {
         await navigator.share({ title: `${reel.author.name}'s Reel`, url })
       } else {
@@ -335,7 +339,7 @@ export default function Reels() {
                 </button>
                 <button type='button' onClick={() => shareReel(reel)} aria-label={t('Share reel')}>
                   <FontAwesomeIcon icon={faShare} />
-                  <span>{t('Share')}</span>
+                  <span>{reel.shares?.length ?? reel.sharesCount ?? 0} {t('Share')}</span>
                 </button>
               </div>
               {openComments === reel.id && (
