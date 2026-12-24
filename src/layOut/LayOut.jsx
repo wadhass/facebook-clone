@@ -21,6 +21,8 @@ import CallOverlay from '../calls/CallOverlay'
 import Calls from '../pages/calls/Calls'
 import Reels from '../pages/reels/Reels'
 import Explore from '../pages/explore/Explore'
+import Albums from '../pages/albums/Albums'
+import Clubs from '../pages/clubs/Clubs'
 
 function ProtectedLayout() {
   const { user, loading, authError } = useAuth()
@@ -65,6 +67,8 @@ const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('../pages/live/Live')).default }),
       },
       { path: 'explore', element: <Explore /> },
+      { path: 'albums', element: <Albums /> },
+      { path: 'clubs', element: <Clubs /> },
     ],
   },
   { path: '/login', element: <Login /> },

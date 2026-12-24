@@ -4,13 +4,14 @@ import { apiRequest, getMediaUrl } from '../../api'
 import { useRealtime } from '../../realtime/useRealtime'
 import './friends.css'
 
-const tabs = ['friends', 'requests', 'discover']
+const tabs = ['friends', 'close-friends', 'requests', 'discover']
 
 export default function Friends() {
   const { onlineUserIds } = useRealtime()
   const [searchParams, setSearchParams] = useSearchParams()
   const [data, setData] = useState({ friends: [], incoming: [], outgoing: [] })
   const [suggestions, setSuggestions] = useState([])
+  const [closeFriends, setCloseFriends] = useState([])
   const [search, setSearch] = useState(searchParams.get('search') ?? '')
   const [error, setError] = useState('')
   const [activeTab, setActiveTab] = useState(
@@ -19,12 +20,14 @@ export default function Friends() {
 
   const loadFriends = useCallback(async () => {
     try {
-      const [friendData, discoverData] = await Promise.all([
+      const [friendData, discoverData, closeFriendData] = await Promise.all([
         apiRequest('/friends'),
         apiRequest(`/friends/discover?search=${encodeURIComponent(search.trim())}`),
+        apiRequest('/friends/close-friends'),
       ])
       setData(friendData)
       setSuggestions(discoverData.users)
+      setCloseFriends(closeFriendData.friends)
       setError('')
     } catch (requestError) {
       setError(requestError.message)
@@ -113,9 +116,11 @@ export default function Friends() {
             key={tab}
             onClick={() => chooseTab(tab)}
           >
-            {tab === 'requests' ? `Requests (${validIncoming.length + validOutgoing.length})` : (
-              tab[0].toUpperCase() + tab.slice(1)
-            )}
+            {tab === 'requests'
+              ? `Requests (${validIncoming.length + validOutgoing.length})`
+              : tab === 'close-friends'
+                ? 'Close friends'
+                : tab[0].toUpperCase() + tab.slice(1)}
           </button>
         ))}
       </div>
@@ -141,6 +146,29 @@ export default function Friends() {
             </article>
           ))}
           {!filteredFriends.length && <p>No friends found. Try Discover to meet people.</p>}
+        </div>
+      )}
+
+      {activeTab === 'close-friends' && (
+        <div className='friends-list'>
+          {closeFriends.map((friend) => (
+            <article className='friend-card' key={friend.id}>
+              <Link to={`/profile/${friend.id}`} className='user'>
+                {friend.avatar
+                  ? <img src={getMediaUrl(friend.avatar)} alt='' />
+                  : <span className='friend-avatar-fallback' aria-hidden='true'>{friend.name?.[0] ?? '?'}</span>}
+                <h3>{friend.name}</h3>
+              </Link>
+              <button
+                type='button'
+                className={friend.closeFriend ? 'btn btn-red' : 'btn btn-primary'}
+                onClick={() => performFriendAction(`/friends/close-friends/${friend.id}`, 'PATCH')}
+              >
+                {friend.closeFriend ? 'Remove' : 'Add'}
+              </button>
+            </article>
+          ))}
+          {!closeFriends.length && <p>Add friends before creating a close-friends list.</p>}
         </div>
       )}
 

@@ -1,5 +1,6 @@
 nav{
     height: 3.6rem;
+    height: calc(3.6rem + env(safe-area-inset-top));
     display: flex;
     align-items: center;
     justify-content: center;

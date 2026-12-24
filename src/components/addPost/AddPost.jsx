@@ -15,6 +15,7 @@ export default function AddPost () {
   const [text, setText] = useState('')
   const [media, setMedia] = useState(null)
   const [isReel, setIsReel] = useState(() => searchParams.get('create') === 'reel')
+  const [audience, setAudience] = useState('public')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -78,10 +79,11 @@ export default function AddPost () {
             const formData = new FormData()
             formData.append('text', text)
             formData.append('isReel', String(isReel))
+            formData.append('audience', audience)
             formData.append('media', media.file)
             return formData
           })()
-        : JSON.stringify({ text, isReel })
+        : JSON.stringify({ text, isReel, audience })
       await apiRequest('/posts', {
         method: 'POST',
         body,
@@ -136,6 +138,14 @@ export default function AddPost () {
     <label className='post-reel-option'>
       <input type='checkbox' checked={isReel} onChange={handleReelChange} />
       <span>{t('Share this video as a Reel')}</span>
+    </label>
+    <label className='post-reel-option'>
+      <span>{t('Audience')}</span>
+      <select value={audience} onChange={(event) => setAudience(event.target.value)}>
+        <option value='public'>{t('Public')}</option>
+        <option value='friends'>{t('Friends')}</option>
+        <option value='close-friends'>{t('Close friends')}</option>
+      </select>
     </label>
     {error && <p role='alert'>{error}</p>}
    </form>

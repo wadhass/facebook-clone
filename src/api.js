@@ -1,6 +1,10 @@
 import { auth } from './firebase/firebaseConfig'
 
-const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const currentHostname = window.location.hostname
+const lanApiUrl = import.meta.env.DEV && !['localhost', '127.0.0.1'].includes(currentHostname)
+  ? `${window.location.protocol}//${currentHostname}:5000/api`
+  : 'http://localhost:5000/api'
+const configuredApiUrl = import.meta.env.VITE_API_URL || lanApiUrl
 const normalizedApiUrl = configuredApiUrl.startsWith('http://') || configuredApiUrl.startsWith('https://')
   ? configuredApiUrl
   : `${import.meta.env.DEV ? 'http' : 'https'}://${configuredApiUrl}`

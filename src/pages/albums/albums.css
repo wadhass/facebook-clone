@@ -1,0 +1,38 @@
+.albums-page,.clubs-page{margin:20px 0;padding:22px;border-radius:16px;background:var(--color-card)}
+.community-header{padding-bottom:18px;border-bottom:1px solid var(--color-border)}
+.community-header span{color:var(--color-primary);font-size:.72rem;font-weight:700;letter-spacing:.12em}
+.community-header h1{margin:5px 0;font-size:1.8rem}
+.community-error{margin:12px 0;padding:10px;border:1px solid #ef4444;border-radius:8px;color:#ef4444}
+.albums-layout,.clubs-layout{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);gap:18px;padding-top:18px}
+.albums-sidebar,.clubs-layout>aside{min-width:0}
+.community-create{display:grid;gap:8px;margin-bottom:16px;padding:12px;border:1px solid var(--color-border);border-radius:12px}
+.community-create input,.community-create textarea,.community-create select,.album-upload input,.club-post-form textarea{padding:10px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-bg);color:var(--text-color)}
+.community-create textarea{min-height:72px;resize:vertical}
+.album-list,.club-list{display:grid;gap:8px}
+.album-card,.club-card{display:flex;width:100%;align-items:center;gap:10px;padding:9px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-card);color:var(--text-color);text-align:left;cursor:pointer}
+.album-card.active,.club-card.active{border-color:var(--color-primary);background:rgba(108,99,255,.08)}
+.album-card img,.album-placeholder{width:48px;height:48px;border-radius:8px}
+.album-placeholder,.club-mark{display:grid;place-items:center;flex:0 0 48px;background:var(--color-primary);color:white;font-weight:700}
+.album-card>span:last-child,.club-card>span:last-child{display:grid;gap:3px}
+.album-card small,.club-card small{color:var(--color-soft)}
+.album-detail,.club-detail{min-width:0;padding:14px;border:1px solid var(--color-border);border-radius:12px}
+.album-detail>header,.club-detail>header{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--color-border)}
+.album-detail>header a{color:var(--color-primary)}
+.album-upload{display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) auto;gap:8px;margin:12px 0}
+.contributor-picker{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0}
+.contributor-picker button{padding:6px 9px;border-radius:20px;background:var(--color-bg);color:var(--text-color);cursor:pointer}
+.contributor-picker button.added{background:var(--color-primary);color:white}
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.album-grid article{overflow:hidden;border:1px solid var(--color-border);border-radius:10px}
+.album-grid img,.album-grid video{width:100%;aspect-ratio:4/3}
+.album-grid article p{padding:8px}
+.club-mark{width:48px;height:48px;border-radius:50%}
+.club-post-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}
+.club-post-form textarea{min-height:75px}
+.club-posts{display:grid;gap:8px}
+.club-posts article{padding:11px;border:1px solid var(--color-border);border-radius:10px}
+.club-post-author{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.club-post-author img,.club-post-author span{width:32px;height:32px;border-radius:50%}
+.club-post-author span{display:grid;place-items:center;background:var(--color-primary);color:white}
+.club-gate{margin-top:14px;padding:20px;text-align:center;border:1px dashed var(--color-border);border-radius:10px}
+@media(max-width:700px){.albums-layout,.clubs-layout{grid-template-columns:1fr}.album-grid{grid-template-columns:1fr}.album-upload{grid-template-columns:1fr}.club-post-form{grid-template-columns:1fr}}

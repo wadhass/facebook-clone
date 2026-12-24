@@ -73,6 +73,18 @@ export default function LeftBar  ()  {
           <h4>{t('Group chats')}</h4>
         </div>
       </Link>
+      <Link to='/albums' aria-label='Albums'>
+        <div className='item'>
+          <span aria-hidden='true'>▦</span>
+          <h4>Albums</h4>
+        </div>
+      </Link>
+      <Link to='/clubs' aria-label='Clubs'>
+        <div className='item'>
+          <span aria-hidden='true'>♙</span>
+          <h4>Clubs</h4>
+        </div>
+      </Link>
     </div>
 
     <hr />

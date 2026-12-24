@@ -1,0 +1,19 @@
+{
+  "name": "QAVERO",
+  "short_name": "QAVERO",
+  "description": "Social community, messaging, Reels, calls, albums, and clubs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#6c63ff",
+  "background_color": "#ececec",
+  "icons": [
+    {
+      "src": "/qavero.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
